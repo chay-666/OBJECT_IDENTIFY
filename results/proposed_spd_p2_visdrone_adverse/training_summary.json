@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETED",
+  "epochs": 2,
+  "batch_size": 16,
+  "image_size": 480,
+  "steps": 200,
+  "elapsed_s": 4475.2,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "det_loss": 85.4194,
+      "dom_loss": 1.3337,
+      "elapsed_s": 2001.87
+    },
+    {
+      "epoch": 2,
+      "det_loss": 76.977,
+      "dom_loss": 1.0655,
+      "elapsed_s": 2472.33
+    }
+  ],
+  "checkpoint_path": "D:\\Videos\\PROJECT\\OBJECT IDENTIFY-3\\results\\proposed_spd_p2_visdrone_adverse\\checkpoints\\best.pt",
+  "model_spec": "yolov8n-p2.yaml",
+  "spd_conv_enabled": true,
+  "fusion_type": "adaptive",
+  "scale_aware_loss": true
+}

@@ -1,0 +1,14 @@
+augmentation: false
+bifpn: false
+da_weight: 0.0
+description: Existing detector + P2 high-resolution branch (stride 4, 4 detection
+  heads)
+fusion_type: none
+grl: false
+label: 03_p2
+model_yaml: yolov8n-p2.yaml
+p2: true
+row: 3
+sahi: false
+scale_aware_loss: false
+spd_conv: false

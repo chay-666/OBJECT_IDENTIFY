@@ -1,0 +1,61 @@
+# Tiny Object Detection — Dataset Configuration
+# All paths are relative to the project root.
+
+root: .   # project root (overridable via env OBJDET_ROOT)
+
+data_dir: data/processed
+
+# YOLO-format dataset splits
+train: images/train
+val:   images/val
+test:  images/test
+
+# Class names (YOLO numeric → name) — 7-class adverse-weather transport & pedestrian taxonomy
+names:
+  0: person
+  1: bicycle
+  2: car
+  3: motorcycle
+  4: bus
+  5: train
+  6: truck
+
+# Bounding-box area thresholds (fraction of total image area)
+size_thresholds:
+  micro:  0.000625 # < 16x16 px in a 640x640 image
+  tiny:   0.0015   # <= 24x24 px in a 640x640 image
+  small:  0.009
+  medium: 0.035
+  # large: anything above medium
+
+# Weather / domain configuration
+weather:
+  # Domains used during training (ACDC + DAWN + HazyDet + RTTS + AIWD6 transitional)
+  source: [normal, rain, fog, haze, sand, snow, night]
+
+  # Domains excluded from training — evaluation only
+  unseen: [low_light, compound_unseen]
+
+  # Compound / mixed domains — generated or captured across transitions
+  compound: [rain_fog, night_rain, fog_lowlight, rain_haze, blur_rain, cloudy_rainy, sunny_foggy]
+
+  # Filename prefix → integer domain label (for adversarial training)
+  domain_label_map:
+    normal:             0
+    rain:               1
+    mixed_cloudy_rainy: 1
+    mixed_rainy_cloudy: 1
+    mixed_rainy_sunny:  1
+    mixed_sunny_rainy:  1
+    fog:                2
+    mixed_sunny_foggy:  2
+    mixed_foggy_sunny:  2
+    haze:               3
+    sand:               3
+    snow:               4
+    night:              5
+    low_light:          5
+
+  num_source_domains: 5
+
+# NOTE: All active datasets live locally inside data/processed/ and data/external/ (no external drive dependencies).

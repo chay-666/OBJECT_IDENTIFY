@@ -1,0 +1,13 @@
+augmentation: false
+bifpn: false
+da_weight: 0.0
+description: Existing detector + SPD-Conv + P2 high-resolution branch
+fusion_type: none
+grl: false
+label: 04_spd_conv_p2
+model_yaml: yolov8n-p2.yaml
+p2: true
+row: 4
+sahi: false
+scale_aware_loss: false
+spd_conv: true

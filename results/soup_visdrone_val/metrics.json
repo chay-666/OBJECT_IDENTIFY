@@ -1,0 +1,35 @@
+{
+  "status": "EVALUATED",
+  "model": "weights/proposed_spd_p2_adaptive.pt",
+  "num_images": 547,
+  "num_predictions": 19585,
+  "num_groundtruths": 37097,
+  "precision": 0.4475,
+  "recall": 0.2363,
+  "mAP50": 0.1948,
+  "mAP50_95": 0.1027,
+  "latency_ms": 177.84,
+  "fps": 5.62,
+  "device": "cpu",
+  "conf_thresh": 0.15,
+  "iou_thresh": 0.45,
+  "image_size": 512,
+  "per_class_AP50": {
+    "person": 0.0265,
+    "bicycle": 0.0,
+    "car": 0.4268,
+    "motorcycle": 0.0141,
+    "bus": 0.0894,
+    "train": 0.0,
+    "truck": 0.0164
+  },
+  "per_class_GT": {
+    "person": 13908,
+    "bicycle": 1287,
+    "car": 16032,
+    "motorcycle": 4869,
+    "bus": 251,
+    "train": 0,
+    "truck": 750
+  }
+}

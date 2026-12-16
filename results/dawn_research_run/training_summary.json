@@ -1,0 +1,11 @@
+{
+  "status": "COMPLETED",
+  "epochs": 1,
+  "batch_size": 8,
+  "steps": 102,
+  "checkpoint_path": "D:\\Videos\\PROJECT\\OBJECT IDENTIFY-3\\results\\dawn_research_run\\checkpoints\\best.pt",
+  "model_spec": "yolov8n-p2.yaml",
+  "spd_conv_enabled": true,
+  "fusion_type": "adaptive",
+  "scale_aware_loss": true
+}

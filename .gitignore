@@ -1,0 +1,91 @@
+# ==============================================================================
+# Tiny Object Detection in Adverse Weather — Git Ignore Rules
+# ==============================================================================
+
+# 1. Python Caches, Bytecode & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+build/
+.venv/
+venv/
+env/
+ENV/
+
+# 2. Frontend Dependencies & Build Outputs
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+dist-ssr/
+frontend/dist-ssr/
+*.local
+
+# 3. Datasets & Machine-Specific Generated Data Artifacts (~13 GB)
+data/external/
+data/processed/
+data/*.txt
+!data/world_classes.txt
+data/dawn_manifest.json
+data/external_manifest.json
+data/world_classes_embeddings.pt
+
+# 4. Model Weights & Large Binary Checkpoints (~418 MB)
+weights/
+yolov8n.pt
+yolov8s.pt
+yolov8s-world.pt
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.ckpt
+*.bin
+
+# 5. Training Checkpoints, Stale Eval Snapshots & Temp Runs (~219 MB)
+# Keeps lightweight summary metrics/configs (*.json, *.yaml) for the dashboard.
+# Uncomment the next line if you want to skip the entire results/ folder instead:
+# results/
+results/*/checkpoints/
+results/_tmp_chk/
+results/eval_val_*/
+results/eval_epoch*/
+runs/
+
+# 6. Sensitive Information, Environment Secrets & Credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+secrets/
+tokens/
+*secret*
+*credential*
+
+# 7. Logs, Backups, Temp Files, IDE & OS Clutter
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tmp
+*.bak
+*.swp
+*.swo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+augmentation: true
+bifpn: true
+da_weight: 0.1
+description: Complete modified detector + Scale-Aware Loss + Domain Adaptation
+fusion_type: adaptive
+grl: true
+label: 06_full_model_scale_aware_loss
+model_yaml: yolov8n-p2.yaml
+p2: true
+row: 6
+sahi: true
+scale_aware_loss: true
+spd_conv: true

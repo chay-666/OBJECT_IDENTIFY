@@ -1,0 +1,58 @@
+# Inference Configuration
+
+model_selection: proposed_tiny_weather_model  # yolo_world | proposed_tiny_weather_model
+default_profile: balanced   # Balanced precision/recall with small-object tiling on high-res inputs
+
+profiles:
+  fast:
+    conf_thresh: 0.25
+    iou_thresh:  0.50
+    use_tiling:  false
+    image_size:  640
+    inference_mode: full_image
+    description: Low latency, no tiling. Best for camera.
+
+  balanced:
+    conf_thresh: 0.24
+    iou_thresh:  0.45
+    use_tiling:  true
+    image_size:  640
+    inference_mode: hybrid
+    description: Default. Accurate precision/recall with high-res small-object tiling.
+
+  micro_object:
+    conf_thresh: 0.15
+    iou_thresh:  0.40
+    use_tiling:  true
+    tile_size:   384
+    image_size:  1024
+    inference_mode: hybrid
+    description: "Ultra-fine tiling (384px tiles, 1024px resolution). Specialized for micro targets < 16x16 px in adverse weather."
+
+  tiny_object:
+    conf_thresh: 0.18
+    iou_thresh:  0.45
+    use_tiling:  true
+    image_size:  960
+    inference_mode: hybrid
+    description: "High-res tiling (960px), sensitive small-object detection."
+
+  max_recall:
+    conf_thresh: 0.12
+    iou_thresh:  0.40
+    use_tiling:  true
+    image_size:  1280
+    inference_mode: hybrid
+    description: "Maximum recall at 1280px. Finds the smallest possible objects."
+
+tiling:
+  tile_size:     512       # Smaller tiles = more pixels-per-object for tiny targets
+  overlap_ratio: 0.30      # More overlap means fewer missed objects at tile edges
+
+enhancement:
+  default_mode: auto    # auto | none | clahe | gamma | dehaze | rain_removal | snow_removal
+
+# Weather domain labels for evaluation
+weather:
+  seen_domains:    [normal, fog, rain, haze, snow, night, low_light]
+  compound_domains: [fog_rain, haze_night]

@@ -1,0 +1,9 @@
+{
+  "per_weather": {
+    "normal": 0.17320791470825775
+  },
+  "AP_seen": 0.17320791470825775,
+  "AP_unseen": null,
+  "delta_AP": null,
+  "status": "EVALUATED"
+}

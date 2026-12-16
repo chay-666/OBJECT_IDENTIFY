@@ -1,0 +1,13 @@
+augmentation: false
+bifpn: true
+da_weight: 0.0
+description: Existing detector + SPD-Conv + P2 + Adaptive Multi-Scale Feature Fusion
+fusion_type: adaptive
+grl: false
+label: 05_spd_p2_adaptive_fusion
+model_yaml: yolov8n-p2.yaml
+p2: true
+row: 5
+sahi: false
+scale_aware_loss: false
+spd_conv: true

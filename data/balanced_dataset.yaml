@@ -1,0 +1,14 @@
+path: D:/Videos/PROJECT/OBJECT IDENTIFY-3/data/processed
+train: D:/Videos/PROJECT/OBJECT IDENTIFY-3/data/balanced_train.txt
+val: images/val
+test: images/test
+
+nc: 7
+names:
+  - person
+  - bicycle
+  - car
+  - motorcycle
+  - bus
+  - train
+  - truck

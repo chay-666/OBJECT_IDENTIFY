@@ -1,0 +1,35 @@
+{
+  "status": "EVALUATED",
+  "model": "yolov8s-world.pt",
+  "num_images": 783,
+  "num_predictions": 4612,
+  "num_groundtruths": 9586,
+  "precision": 0.6763,
+  "recall": 0.3254,
+  "mAP50": 0.2715,
+  "mAP50_95": 0.169,
+  "latency_ms": 234.93,
+  "fps": 4.26,
+  "device": "cpu",
+  "conf_thresh": 0.15,
+  "iou_thresh": 0.45,
+  "image_size": 512,
+  "per_class_AP50": {
+    "person": 0.3367,
+    "bicycle": 0.1632,
+    "car": 0.3133,
+    "motorcycle": 0.2129,
+    "bus": 0.1462,
+    "train": 0.114,
+    "truck": 0.0738
+  },
+  "per_class_GT": {
+    "person": 1696,
+    "bicycle": 256,
+    "car": 6741,
+    "motorcycle": 187,
+    "bus": 384,
+    "train": 58,
+    "truck": 264
+  }
+}

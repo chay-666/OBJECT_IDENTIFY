@@ -1,0 +1,494 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ========================================================================= */
+  /* LUXURY EXECUTIVE DESIGN SYSTEM: GOLD, BLACK, AMBER & BEIGE                */
+  /* ========================================================================= */
+
+  /* ── 1. Black / Obsidian Void Tones ── */
+  --black-base: #09090c;         /* Deepest Void Black (Body Canvas) */
+  --black-surface: #111115;      /* Primary Surface Cards */
+  --black-elevated: #17171d;     /* Elevated Floating Cards / Modals */
+  --black-hover: #1f1f28;        /* Interactive Hover State */
+  --black-card: rgba(16, 16, 21, 0.82); /* Glassmorphic Translucent Card */
+  --black-glass: rgba(9, 9, 12, 0.88);  /* Ultra-dense Header Glass */
+
+  /* ── 2. Gold Tones (Radiant Metallic Gold, Champagne, Burnished) ── */
+  --gold-primary: #d4af37;       /* Iconic Metallic Gold */
+  --gold-bright: #f3cf59;        /* High-Luminance Gold Accent */
+  --gold-deep: #b8962e;          /* Burnished Deep Gold */
+  --gold-dark: #8c711f;          /* Antique Muted Gold */
+  --gold-light: rgba(212, 175, 55, 0.12); /* Subtle Gold Translucent Wash */
+  --gold-glow: rgba(212, 175, 55, 0.35);  /* Radiant Golden Bloom */
+  --gold-border: rgba(212, 175, 55, 0.32); /* Luxury Hairline Border */
+  --gold-gradient: linear-gradient(135deg, #f7df8d 0%, #d4af37 50%, #b8962e 100%);
+  --gold-gradient-hover: linear-gradient(135deg, #fae9aa 0%, #e2be4a 50%, #c49f33 100%);
+  --gold-gradient-dark: linear-gradient(135deg, #b8962e 0%, #8c711f 100%);
+
+  /* ── 3. Amber Tones (Radiant Amber, Honey, Warning & Micro Indicators) ── */
+  --amber-primary: #f59e0b;      /* Vibrant Radiant Amber */
+  --amber-bright: #fbbf24;       /* High-Visibility Electric Amber */
+  --amber-deep: #d97706;         /* Warm Burnt Amber */
+  --amber-dark: #b45309;         /* Deep Honey Amber */
+  --amber-light: rgba(245, 158, 11, 0.14); /* Ambient Amber Tint */
+  --amber-glow: rgba(245, 158, 11, 0.35);  /* Radiant Amber Bloom */
+  --amber-border: rgba(245, 158, 11, 0.36);
+  --amber-gradient: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+
+  /* ── 4. Beige Tones (Warm Luxury Cream, Almond, Sandstone & Parchment) ── */
+  --beige-primary: #f7f4ed;      /* Crisp Warm Cream (Primary Headings/Text) */
+  --beige-almond: #ebe5d8;       /* Warm Almond (Secondary Text/Labels) */
+  --beige-sand: #c8beaa;         /* Muted Warm Sand (Descriptions & Metadata) */
+  --beige-dark: #8f8572;         /* Deep Stone Beige (Subtle Icons/Dividers) */
+  --beige-surface: rgba(247, 244, 237, 0.05); /* Frosted Beige Glass Tint */
+  --beige-border: rgba(235, 229, 216, 0.13);  /* Hairline Luxury Beige Border */
+  --beige-border-strong: rgba(235, 229, 216, 0.25);
+
+  /* ── Application Semantic Mappings ── */
+  --bg-app: var(--black-base);
+  --bg-gradient: radial-gradient(circle at 14% 18%, rgba(212, 175, 55, 0.09) 0%, transparent 45%),
+                 radial-gradient(circle at 86% 78%, rgba(245, 158, 11, 0.07) 0%, transparent 45%),
+                 radial-gradient(circle at 50% 50%, rgba(235, 229, 216, 0.02) 0%, transparent 70%),
+                 #09090c;
+  --bg-surface: var(--black-card);
+  --bg-surface-elevated: var(--black-elevated);
+  --bg-surface-hover: var(--black-hover);
+
+  --border-subtle: var(--beige-border);
+  --border-hover: rgba(212, 175, 55, 0.45);
+
+  --accent-gold: var(--gold-primary);
+  --accent-gold-hover: var(--gold-bright);
+  --accent-gold-light: var(--gold-light);
+  --accent-gold-glow: var(--gold-glow);
+
+  --text-primary: var(--beige-primary);
+  --text-secondary: var(--beige-almond);
+  --text-muted: var(--beige-sand);
+
+  --status-green: #22c55e;
+  --status-amber: var(--amber-primary);
+  --status-red: #ef4444;
+
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 14px;
+}
+
+/* ========================================================================= */
+/* BASE RESET & GLOBAL TYPOGRAPHY                                            */
+/* ========================================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--beige-primary);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Elegant Golden Headline Gradient */
+.gold-text {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.amber-text {
+  background: var(--amber-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* ========================================================================= */
+/* LUXURY OBSIDIAN & GOLD GLASSMORPHIC CARDS                                 */
+/* ========================================================================= */
+
+.card {
+  background: var(--black-card);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--beige-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45), 0 0 1px 1px rgba(212, 175, 55, 0.12);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--beige-primary);
+}
+
+.card:hover {
+  border-color: rgba(212, 175, 55, 0.40);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.18);
+  transform: translateY(-1px);
+}
+
+.card-elevated {
+  background: var(--black-elevated);
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+.card-gold-border {
+  border: 1px solid var(--gold-border) !important;
+}
+
+.card-amber-border {
+  border: 1px solid var(--amber-border) !important;
+}
+
+/* ========================================================================= */
+/* BUTTONS: GOLD, BLACK, AMBER, BEIGE HIERARCHY                              */
+/* ========================================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.40;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 1. Metallic Gold CTA Button (Black Text on High-Luminance Gold) */
+.btn-gold {
+  background: var(--gold-gradient);
+  color: #09090c !important;
+  font-weight: 700;
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-gold:hover {
+  background: var(--gold-gradient-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(212, 175, 55, 0.45);
+}
+
+/* 2. Obsidian Primary Button (Gold Border & Glow) */
+.btn-primary {
+  background: var(--black-surface);
+  color: var(--beige-primary);
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+}
+
+.btn-primary:hover {
+  background: var(--black-hover);
+  border-color: var(--gold-bright);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.22);
+}
+
+/* 3. Amber Highlight Button */
+.btn-amber {
+  background: var(--amber-gradient);
+  color: #09090c !important;
+  font-weight: 700;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.32);
+}
+
+.btn-amber:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.45);
+}
+
+/* 4. Frosted Beige / Dark Secondary Button */
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--beige-primary);
+  border: 1px solid var(--beige-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--beige-border-strong);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* 5. Minimalist Outline Button */
+.btn-outline {
+  background: transparent;
+  color: var(--beige-almond);
+  border: 1px solid var(--beige-border);
+}
+
+.btn-outline:hover {
+  color: var(--beige-primary);
+  border-color: var(--gold-border);
+  background: rgba(212, 175, 55, 0.06);
+}
+
+/* Active State Button */
+.btn-active {
+  background: rgba(212, 175, 55, 0.16) !important;
+  color: var(--gold-bright) !important;
+  border-color: var(--gold-primary) !important;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.22);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.22);
+}
+
+/* ========================================================================= */
+/* FORM CONTROLS: OBSIDIAN BLACK, GOLD BORDER, BEIGE TEXT                   */
+/* ========================================================================= */
+
+.form-input, .form-select, select, input[type="text"], input[type="number"] {
+  background-color: #121216 !important;
+  border: 1px solid var(--gold-border) !important;
+  border-radius: 10px;
+  padding: 8px 14px;
+  color: var(--beige-primary) !important;
+  font-size: 0.84rem;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.form-input:focus, .form-select:focus, select:focus, input:focus {
+  border-color: var(--gold-bright) !important;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22) !important;
+}
+
+option {
+  background-color: #141418 !important;
+  color: var(--beige-primary) !important;
+  padding: 8px;
+}
+
+/* ========================================================================= */
+/* BADGES & STATUS PILLS                                                     */
+/* ========================================================================= */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.badge-gold {
+  background-color: rgba(212, 175, 55, 0.15);
+  color: var(--gold-bright);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.badge-amber {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: var(--amber-bright);
+  border: 1px solid rgba(245, 158, 11, 0.40);
+}
+
+.badge-beige {
+  background-color: rgba(235, 229, 216, 0.12);
+  color: var(--beige-primary);
+  border: 1px solid rgba(235, 229, 216, 0.25);
+}
+
+.badge-charcoal {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: var(--beige-almond);
+  border: 1px solid var(--beige-border);
+}
+
+.badge-micro {
+  background-color: rgba(245, 158, 11, 0.18);
+  color: #fde047;
+  border: 1px solid rgba(245, 158, 11, 0.50);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.25);
+}
+
+.badge-green {
+  background-color: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.32);
+}
+
+/* ========================================================================= */
+/* MENU DROPDOWN PANEL                                                       */
+/* ========================================================================= */
+
+.menu-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 310px;
+  background: rgba(16, 16, 21, 0.96);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 20px rgba(212, 175, 55, 0.15);
+  padding: 8px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: menuDropFade 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes menuDropFade {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--beige-primary);
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.15s ease;
+  font-size: 0.85rem;
+}
+
+.menu-item:hover {
+  background-color: rgba(212, 175, 55, 0.10);
+  border-color: rgba(212, 175, 55, 0.28);
+  color: var(--gold-bright);
+  transform: translateX(3px);
+}
+
+.menu-item.active {
+  background: rgba(212, 175, 55, 0.18);
+  color: var(--gold-bright);
+  border-color: var(--gold-primary);
+}
+
+/* ========================================================================= */
+/* RANGE SLIDERS                                                             */
+/* ========================================================================= */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.12);
+  height: 5px;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold-gradient);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  border: 1px solid #ffffff;
+}
+
+/* ========================================================================= */
+/* LUXURY TABLES                                                             */
+/* ========================================================================= */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  text-align: left;
+}
+
+.table th {
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--beige-sand);
+  font-weight: 700;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--beige-border);
+  color: var(--beige-almond);
+}
+
+.table tr:hover td {
+  background: rgba(212, 175, 55, 0.05);
+  color: var(--beige-primary);
+}
+
+/* ========================================================================= */
+/* SLEEK CUSTOM SCROLLBAR                                                    */
+/* ========================================================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}

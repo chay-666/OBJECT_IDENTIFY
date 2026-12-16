@@ -1,0 +1,12 @@
+{
+  "status": "EVALUATED",
+  "AP_micro": 0.0296,
+  "AP_tiny": 0.0857,
+  "AP_small": 0.4124,
+  "AP_medium": 0.5104,
+  "AP_large": 0.4556,
+  "micro_threshold": 0.000625,
+  "tiny_threshold": 0.0015,
+  "small_threshold": 0.009,
+  "medium_threshold": 0.035
+}

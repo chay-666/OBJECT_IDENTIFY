@@ -1,0 +1,12 @@
+person
+pedestrian
+bicycle
+car
+van
+pickup truck
+motorcycle
+bus
+train
+truck
+semi truck
+lorry

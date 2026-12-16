@@ -1,0 +1,33 @@
+{
+  "status": "COMPLETED",
+  "epochs": 3,
+  "batch_size": 8,
+  "image_size": 320,
+  "steps": 1281,
+  "elapsed_s": 3969.43,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "det_loss": 58.9469,
+      "dom_loss": 1.4168,
+      "elapsed_s": 1371.21
+    },
+    {
+      "epoch": 2,
+      "det_loss": 44.537,
+      "dom_loss": 1.354,
+      "elapsed_s": 1310.4
+    },
+    {
+      "epoch": 3,
+      "det_loss": 39.898,
+      "dom_loss": 1.3391,
+      "elapsed_s": 1287.81
+    }
+  ],
+  "checkpoint_path": "D:\\Videos\\PROJECT\\OBJECT IDENTIFY-3\\results\\adverse_weather_v2\\checkpoints\\best.pt",
+  "model_spec": "yolov8n-p2.yaml",
+  "spd_conv_enabled": true,
+  "fusion_type": "adaptive",
+  "scale_aware_loss": true
+}

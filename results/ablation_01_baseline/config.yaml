@@ -1,0 +1,13 @@
+augmentation: false
+bifpn: false
+da_weight: 0.0
+description: Original existing detector (YOLOv8 baseline, 3 detection heads P3-P5)
+fusion_type: none
+grl: false
+label: 01_baseline
+model_yaml: yolov8n.yaml
+p2: false
+row: 1
+sahi: false
+scale_aware_loss: false
+spd_conv: false

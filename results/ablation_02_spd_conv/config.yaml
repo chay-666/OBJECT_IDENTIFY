@@ -1,0 +1,13 @@
+augmentation: false
+bifpn: false
+da_weight: 0.0
+description: Existing detector + SPD-Conv (Space-to-Depth downsampling in backbone)
+fusion_type: none
+grl: false
+label: 02_spd_conv
+model_yaml: yolov8n.yaml
+p2: false
+row: 2
+sahi: false
+scale_aware_loss: false
+spd_conv: true

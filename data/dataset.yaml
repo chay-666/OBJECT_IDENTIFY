@@ -1,0 +1,17 @@
+# YOLO dataset descriptor — used by Ultralytics YOLO training
+# path is relative to project root (set by --data flag at training time)
+path: data/processed
+train: images/train
+val:   images/val
+test:  images/test
+
+# 6-class adverse weather / autonomous driving taxonomy (ACDC dataset)
+nc: 7
+names:
+  - person         # 0
+  - bicycle        # 1
+  - car            # 2
+  - motorcycle     # 3
+  - bus            # 4
+  - train          # 5
+  - truck          # 6

@@ -1,0 +1,43 @@
+# Training Configuration
+
+# Reproducibility
+seed: 42
+
+# Data
+batch_size: 8
+image_size: 640
+workers: 2
+
+# Optimization
+optimizer: SGD          # SGD | Adam | AdamW
+epochs: 50
+learning_rate: 0.01
+weight_decay: 0.0005
+momentum: 0.937
+warmup_epochs: 3
+
+# Loss
+localization_loss: ciou   # ciou | siou | eiou  (passed to Ultralytics)
+
+# Scale-Aware Tiny-Object Loss
+scale_aware_loss:
+  enabled: true
+  alpha: 0.15             # Size weighting factor: w_i = 1 + alpha / (sqrt(a_i) + eps)
+  max_weight: 10.0        # Weight clipping cap
+  normalize_weights: true # Normalize weights over positive anchors to stabilize LR
+
+# Domain-Adversarial
+domain_adaptation:
+  loss_weight: 0.1       # max lambda (alpha) for domain loss
+  grl_gamma: 10.0        # sharpness of lambda schedule
+  # lambda(p) = 2 / (1 + exp(-gamma * p)) - 1   where p in [0, 1]
+
+# Tiny-object sampling
+tiny_sampling:
+  enabled: false
+  weight: 2.0            # oversample multiplier for images with tiny objects
+
+# Checkpointing
+checkpoint_dir: results  # experiments saved under results/<name>/
+save_best: true
+save_last: true
